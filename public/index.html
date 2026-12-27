@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8f9fc">
+    <title>Copilot Search</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header class="topbar" id="topbar" hidden>
+      <a class="brand brand--small" href="/" id="brandLink" aria-label="Copilot Search, início">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span>Copilot Search</span>
+      </a>
+      <div class="search-dock" id="searchDock"></div>
+      <div class="topbar-actions">
+        <span class="usage-count" id="usageCount" aria-live="polite">0/10</span>
+        <button class="button button--quiet new-chat" id="newChatButton" type="button">Nova conversa</button>
+      </div>
+    </header>
+
+    <main class="main-content" id="mainContent">
+      <div class="global-notice" id="appNotice" role="alert" hidden></div>
+      <section class="landing" id="landing" aria-labelledby="pageTitle">
+        <h1 class="brand brand--large" id="pageTitle">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span>Copilot Search</span>
+        </h1>
+        <div class="initial-search" id="initialSearch">
+          <form class="search-form" id="searchForm">
+            <label class="visually-hidden" for="questionInput">Sua pergunta</label>
+            <input
+              id="questionInput"
+              name="message"
+              type="text"
+              placeholder="Pergunte qualquer coisa"
+              autocomplete="off"
+              required
+            >
+            <div class="form-actions">
+              <button class="button button--primary" id="searchButton" type="submit">Pesquisar</button>
+              <button class="button button--secondary" id="luckyButton" type="button">Estou com sorte</button>
+              <button class="button button--stop" id="stopButton" type="button" hidden>Parar</button>
+            </div>
+          </form>
+        </div>
+        <p class="tagline">Uma conversa inteligente começa com uma pergunta.</p>
+      </section>
+
+      <section class="conversation" id="conversation" aria-label="Conversa" hidden>
+        <div class="messages" id="messages" aria-live="polite"></div>
+        <div class="answer-status" id="answerStatus" role="status" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <footer class="footer-note">As respostas são geradas pelo GitHub Copilot e podem conter imprecisões.</footer>
+  </body>
+</html>
